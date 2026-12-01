@@ -1,0 +1,17 @@
+{
+  "name": "Comparador Súper",
+  "short_name": "Comparador",
+  "start_url": "/comparador-super/",
+  "scope": "/comparador-super/",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#0D1117",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D1117'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2334D399' stroke-width='20'/%3E%3Cpath d='M160 160h220l-24 128H184l-24-128zm-24-32h-32v24h20l36 184h200v-24H180l-6-28h198l34-156H136zm64 248a28 28 0 1 0 0 56 28 28 0 0 0 0-56zm144 0a28 28 0 1 0 0 56 28 28 0 0 0 0-56z' fill='%2334D399'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
