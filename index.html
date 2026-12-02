@@ -2,21 +2,75 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Comparador Súper</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D1117'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2334D399' stroke-width='20'/%3E%3Cpath d='M160 160h220l-24 128H184l-24-128zm-24-32h-32v24h20l36 184h200v-24H180l-6-28h198l34-156H136zm64 248a28 28 0 1 0 0 56 28 28 0 0 0 0-56zm144 0a28 28 0 1 0 0 56 28 28 0 0 0 0-56z' fill='%2334D399'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D1117'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%2334D399' stroke-width='20'/%3E%3Cpath d='M160 160h220l-24 128H184l-24-128zm-24-32h-32v24h20l36 184h200v-24H180l-6-28h198l34-156H136zm64 248a28 28 0 1 0 0 56 28 28 0 0 0 0-56zm144 0a28 28 0 1 0 0 56 28 28 0 0 0 0-56z' fill='%2334D399'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230D1117'/%3E%3Cpath d='M160 160h220l-24 128H184l-24-128zm-24-32h-32v24h20l36 184h200v-24H180l-6-28h198l34-156H136zm64 248a28 28 0 1 0 0 56 28 28 0 0 0 0-56zm144 0a28 28 0 1 0 0 56 28 28 0 0 0 0-56z' fill='%2334D399'/%3E%3C/svg%3E">
   <meta name="theme-color" content="#0D1117">
-    <link rel="manifest" href="manifest.json">
-  
+  <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
-  
   <style>
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #0D1117; color: #F3F4F6; margin: 0; padding: 16px; padding-bottom: 40px; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #0D1117; color: #F3F4F6; margin: 0; padding: 14px 16px 96px 16px; }
     .contenedor { max-width: 480px; margin: 0 auto; }
 
-    /* BANNER FLOTANTE NUEVO MÍNIMO HISTÓRICO */
+    /* CABECERA SUPERIOR */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 4px 2px;
+    }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #F3F4F6;
+      letter-spacing: -0.2px;
+    }
+    .app-brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-brand-icon svg { width: 17px; height: 17px; fill: #34D399; }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #161B22;
+      border: 1px solid #262C36;
+      color: #C9D1D9;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    .btn-header:active { background-color: #21262D; border-color: #34D399; }
+    .btn-header svg { width: 16px; height: 16px; fill: #34D399; }
+    .badge-contador {
+      background-color: #34D399;
+      color: #090D16;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* BANNER FLOTANTE CLICABLE */
     .banner-record {
       position: fixed;
       top: 14px;
@@ -26,60 +80,338 @@
       max-width: 448px;
       background-color: #091E16;
       border: 1.5px solid #34D399;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75), 0 0 16px rgba(52, 211, 153, 0.35);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(52, 211, 153, 0.35);
       color: #F3F4F6;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: 14px;
       z-index: 9999;
       display: none;
       align-items: center;
       gap: 12px;
-      font-size: 14px;
+      font-size: 13px;
+      cursor: pointer;
     }
-    .banner-record svg { width: 24px; height: 24px; fill: #34D399; flex-shrink: 0; }
+    .banner-record.subida {
+      background-color: #1F1114;
+      border-color: #F85149;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(248, 81, 73, 0.3);
+    }
+    .banner-record svg { width: 22px; height: 22px; fill: #34D399; flex-shrink: 0; }
+    .banner-record.subida svg { fill: #F85149; }
     .banner-record strong { color: #34D399; display: block; font-size: 14px; margin-bottom: 2px; }
+    .banner-record.subida strong { color: #F85149; }
 
-    /* BARRA DE PESTAÑAS FINTECH */
-    .tabs { display: flex; background-color: #161B22; border-bottom: 1px solid #262C36; border-radius: 12px 12px 0 0; margin-bottom: 18px; overflow: hidden; }
-    .tab-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px 6px; border: none; border-bottom: 3px solid transparent; background: transparent; font-size: 13px; font-weight: 600; color: #8B949E; cursor: pointer; transition: all 0.2s ease; }
-    .tab-btn svg { width: 20px; height: 20px; fill: currentColor; }
-    .tab-btn.activa { background-color: #21262D; color: #34D399; border-bottom: 3px solid #34D399; box-shadow: inset 0 -8px 12px -10px rgba(52, 211, 153, 0.45); }
+    /* BARRA INFERIOR FIJA (BOTTOM TAB BAR) */
+    .bottom-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(22, 27, 34, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid #262C36;
+      z-index: 900;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .bottom-tabs-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+    }
+    .tab-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border: none;
+      border-top: 2.5px solid transparent;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8B949E;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn svg { width: 21px; height: 21px; fill: currentColor; }
+    .tab-btn.activa {
+      color: #34D399;
+      border-top-color: #34D399;
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.1) 0%, transparent 100%);
+    }
+
     .seccion-tab { display: none; }
     .seccion-tab.activa { display: block; }
 
-    .tarjeta { background-color: #161B22; border: 1px solid #262C36; padding: 18px; border-radius: 16px; margin-bottom: 16px; }
-    .tarjeta h3 { margin-top: 0; font-size: 17px; font-weight: 600; color: #F3F4F6; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .tarjeta h3 svg { width: 18px; height: 18px; fill: #8B949E; flex-shrink: 0; }
+    /* TARJETAS Y ACORDEONES EXCLUSIVOS */
+    .tarjeta {
+      background-color: #161B22;
+      border: 1px solid #262C36;
+      padding: 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .tarjeta h3 {
+      margin-top: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #F3F4F6;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tarjeta h3 svg { width: 18px; height: 18px; fill: #34D399; flex-shrink: 0; }
 
-    input, textarea { width: 100%; padding: 13px 14px; margin-bottom: 12px; background-color: #0D1117; border: 1px solid #30363D; border-radius: 10px; font-size: 15px; color: #F3F4F6; outline: none; transition: border-color 0.2s, box-shadow 0.2s; }
+    .acordeon-card { padding: 0; overflow: hidden; }
+    .acordeon-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      cursor: pointer;
+      user-select: none;
+      gap: 10px;
+    }
+    .acordeon-titulo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #F3F4F6;
+    }
+    .acordeon-titulo svg { width: 18px; height: 18px; fill: #34D399; flex-shrink: 0; }
+    .acordeon-acciones {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chevron {
+      width: 18px;
+      height: 18px;
+      fill: #8B949E;
+      transition: transform 0.2s ease;
+    }
+    .acordeon-card.abierto .chevron { transform: rotate(180deg); fill: #34D399; }
+    .acordeon-body {
+      display: none;
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid #262C36;
+      padding-top: 14px;
+    }
+    .acordeon-card.abierto .acordeon-body { display: block; }
+
+    .btn-atajo-barras {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34D399;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-atajo-barras svg { width: 14px; height: 14px; fill: #34D399; }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      background-color: #0D1117;
+      border: 1px solid #30363D;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #F3F4F6;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
     input::placeholder, textarea::placeholder { color: #8B949E; }
     input:focus, textarea:focus { border-color: #34D399; box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2); }
 
-    button.btn-principal, .btn-camara-principal { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; background-color: #34D399; color: #090D16; border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
+    .grid-dos-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button.btn-principal, .btn-camara-principal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      background-color: #34D399;
+      color: #090D16;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
     button.btn-principal:active, .btn-camara-principal:active { opacity: 0.85; transform: scale(0.99); }
     .btn-camara-principal svg { width: 19px; height: 19px; fill: #090D16; }
 
     .grid-botones-secundarios { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .btn-secundario-neon { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 10px; background-color: #161B22; border: 1px solid #34D399; border-radius: 12px; color: #34D399; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+    .btn-secundario-neon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 10px;
+      background-color: #0D1117;
+      border: 1px solid #34D399;
+      border-radius: 12px;
+      color: #34D399;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
     .btn-secundario-neon:active { background-color: rgba(52, 211, 153, 0.12); }
     .btn-secundario-neon svg { width: 17px; height: 17px; fill: #34D399; }
-    details.desplegable-texto { margin-top: 14px; font-size: 14px; color: #8B949E; }
+
+    details.desplegable-texto { margin-top: 12px; font-size: 14px; color: #8B949E; }
     details.desplegable-texto summary { cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 8px; list-style: none; color: #C9D1D9; }
     details.desplegable-texto summary::-webkit-details-marker { display: none; }
     details.desplegable-texto summary svg { width: 16px; height: 16px; fill: #8B949E; flex-shrink: 0; }
 
-    .fila-revision { display: flex; gap: 6px; margin-bottom: 8px; align-items: center; }
-    .fila-revision input { margin-bottom: 0; padding: 9px 10px; font-size: 14px; }
-    .fila-revision .input-nombre { flex: 2; }
-    .fila-revision .input-precio { flex: 1; }
-    .btn-borrar { background-color: rgba(248, 81, 73, 0.15); color: #F85149; border: 1px solid rgba(248, 81, 73, 0.35); width: 30px; height: 30px; border-radius: 8px; font-weight: bold; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    /* FILAS DE REVISIÓN DE TICKET CON UNIDADES (PACKS) */
+    .fila-revision {
+      background-color: #0D1117;
+      border: 1px solid #262C36;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .fila-revision-top { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .fila-revision-bottom { display: flex; gap: 6px; align-items: center; font-size: 12px; color: #8B949E; }
+    .fila-revision input { margin-bottom: 0; padding: 8px 9px; font-size: 14px; }
+    .fila-revision .input-nombre { flex: 1; }
+    .fila-revision .input-uds { width: 58px; text-align: center; padding: 6px; font-size: 13px; }
+    .fila-revision .input-precio { width: 88px; text-align: right; padding: 6px 8px; font-size: 13px; }
+    .tag-unitario { color: #34D399; font-weight: 600; margin-left: auto; font-size: 12px; }
+
+    .btn-borrar {
+      background-color: rgba(248, 81, 73, 0.15);
+      color: #F85149;
+      border: 1px solid rgba(248, 81, 73, 0.35);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* VISOR ESCÁNER CÓDIGO DE BARRAS */
+    .visor-barras {
+      display: none;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border: 1.5px solid #34D399;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #0D1117;
+    }
+    .resultado-barras {
+      display: none;
+      background-color: #0D1117;
+      border: 1px solid #34D399;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* SELECTOR SEGMENTADO (COMPARADOR) */
+    .segmented-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-color: #0D1117;
+      border: 1px solid #262C36;
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 10px;
+    }
+    .seg-btn {
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #8B949E;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .seg-btn.activo {
+      background-color: #21262D;
+      color: #34D399;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
 
     .leyenda-colores { display: flex; justify-content: space-between; font-size: 12px; color: #8B949E; padding: 0 4px; }
     .punto-color { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
 
-    .grupo-producto { background-color: #161B22; border: 1px solid #262C36; border-radius: 16px; padding: 15px; margin-bottom: 12px; }
-    .grupo-titulo { font-size: 16px; font-weight: 700; color: #F3F4F6; text-transform: capitalize; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .fila-super { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 14px; }
+    /* TARJETAS COMPACTAS DESPLEGABLES EN COMPARADOR */
+    .grupo-producto {
+      background-color: #161B22;
+      border: 1px solid #262C36;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .grupo-resumen {
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 10px;
+    }
+    .grupo-resumen-izq { min-width: 0; flex: 1; }
+    .grupo-nombre {
+      font-size: 15px;
+      font-weight: 700;
+      color: #F3F4F6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .grupo-sub { font-size: 12px; color: #8B949E; margin-top: 2px; }
+    .grupo-resumen-der { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .pill-mejor {
+      background-color: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34D399;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+    .grupo-detalle {
+      display: none;
+      padding: 0 14px 14px 14px;
+      border-top: 1px solid #262C36;
+      padding-top: 10px;
+    }
+    .grupo-producto.expandido .grupo-detalle { display: block; }
+    .grupo-producto.expandido .chevron { transform: rotate(180deg); fill: #34D399; }
+
+    .fila-super { display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; border-radius: 10px; margin-bottom: 6px; font-size: 14px; }
     .fila-super:last-child { margin-bottom: 0; }
 
     .color-barato { background-color: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.45); color: #34D399; font-weight: 600; }
@@ -87,11 +419,98 @@
     .color-caro   { background-color: rgba(248, 81, 73, 0.12); border: 1px solid rgba(248, 81, 73, 0.4); color: #F85149; }
     .color-unico  { background-color: #0D1117; border: 1px solid #262C36; color: #C9D1D9; }
 
+    .btn-editar-precio {
+      background: transparent;
+      border: 1px solid currentColor;
+      color: inherit;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
+    /* LISTA DE LA COMPRA + AUTOCOMPLETADO */
+    .wrapper-input-lista { position: relative; flex: 1; }
     .fila-añadir-lista { display: flex; gap: 8px; }
     .fila-añadir-lista input { margin-bottom: 0; }
-    .fila-añadir-lista button { width: auto; padding: 0 20px; font-size: 20px; }
+    .fila-añadir-lista button { width: auto; padding: 0 18px; font-size: 20px; }
 
-    .item-lista { display: flex; align-items: center; gap: 12px; padding: 12px; background-color: #0D1117; border: 1px solid #262C36; border-radius: 12px; margin-top: 8px; transition: opacity 0.25s, transform 0.25s; }
+    .sugerencias-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background-color: #161B22;
+      border: 1px solid #34D399;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+      z-index: 800;
+      max-height: 230px;
+      overflow-y: auto;
+      display: none;
+    }
+    .sugerencia-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #262C36;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 8px;
+    }
+    .sugerencia-item:last-child { border-bottom: none; }
+    .sugerencia-item:active { background-color: #21262D; }
+    .tag-habitual {
+      font-size: 10px;
+      background-color: rgba(52, 211, 153, 0.16);
+      color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      margin-left: 5px;
+    }
+
+    .barra-opciones-lista {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #262C36;
+      font-size: 13px;
+      color: #8B949E;
+    }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #C9D1D9;
+      font-weight: 600;
+    }
+    .switch-label input { width: auto; margin: 0; accent-color: #34D399; transform: scale(1.15); }
+
+    .grupo-super-lista {
+      margin-top: 12px;
+      background-color: #0D1117;
+      border: 1px solid #262C36;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .grupo-super-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #34D399;
+      margin-bottom: 6px;
+    }
+
+    .item-lista { display: flex; align-items: center; gap: 12px; padding: 11px; background-color: #0D1117; border: 1px solid #262C36; border-radius: 12px; margin-top: 8px; transition: opacity 0.25s, transform 0.25s; }
+    .grupo-super-lista .item-lista { background-color: #161B22; }
     .item-lista.saliendo { opacity: 0; transform: translateX(18px); border-color: #34D399; }
     .check-compra {
       width: 24px;
@@ -110,21 +529,300 @@
     .check-compra svg { width: 15px; height: 15px; fill: #090D16; display: none; }
     .item-lista.saliendo .check-compra svg { display: block; }
 
-    .badge-tienda { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; background-color: rgba(52, 211, 153, 0.14); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.4); }
-    .badge-sin-datos { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 6px; font-size: 12px; background-color: #21262D; color: #8B949E; }
+    .badge-tienda { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; background-color: rgba(52, 211, 153, 0.14); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .badge-sin-datos { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 6px; font-size: 12px; background-color: #21262D; color: #8B949E; }
     .aviso-ok { font-size: 13px; padding: 9px 12px; border-radius: 10px; margin-top: 10px; text-align: center; display: none; font-weight: 600; }
+
+    /* MODALES DESLIZABLES (CAMBIOS Y AJUSTES) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 9500;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.abierto { display: flex; }
+    .modal-sheet {
+      background-color: #161B22;
+      border-top: 1.5px solid #34D399;
+      border-radius: 20px 20px 0 0;
+      width: 100%;
+      max-width: 480px;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 18px 16px 28px 16px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.85);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #262C36;
+    }
+    .modal-header h3 { margin: 0; font-size: 17px; color: #F3F4F6; display: flex; align-items: center; gap: 8px; }
+    .btn-cerrar-modal {
+      background-color: #21262D;
+      border: 1px solid #30363D;
+      color: #C9D1D9;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .item-cambio {
+      background-color: #0D1117;
+      border: 1px solid #262C36;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-delta {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .pill-bajada { background-color: rgba(52, 211, 153, 0.14); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.4); }
+    .pill-subida { background-color: rgba(248, 81, 73, 0.14); color: #F85149; border: 1px solid rgba(248, 81, 73, 0.4); }
+
+    .bloque-ajuste {
+      background-color: #0D1117;
+      border: 1px solid #262C36;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .bloque-ajuste h4 { margin: 0 0 6px 0; font-size: 14px; color: #F3F4F6; }
+    .bloque-ajuste p { margin: 0 0 12px 0; font-size: 12px; color: #8B949E; line-height: 1.4; }
+    .zona-peligro {
+      border-color: rgba(248, 81, 73, 0.4);
+      background-color: rgba(248, 81, 73, 0.05);
+    }
+    .caja-confirmar-borrado {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(248, 81, 73, 0.4);
+    }
+    .btn-peligro {
+      width: 100%;
+      padding: 12px;
+      background-color: rgba(248, 81, 73, 0.15);
+      border: 1px solid #F85149;
+      color: #F85149;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-peligro-solido {
+      width: 100%;
+      padding: 12px;
+      background-color: #F85149;
+      border: none;
+      color: #090D16;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-peligro-solido:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
   </style>
 </head>
 <body>
 
-  <!-- BANNER FLOTANTE DE NUEVO PRECIO MÁS BARATO -->
-  <div id="banner-record" class="banner-record" onclick="this.style.display='none'">
+  <!-- BANNER CLICABLE DE MODIFICACIONES -->
+  <div id="banner-record" class="banner-record" onclick="abrirModalCambios(); this.style.display='none';">
     <svg viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>
-    <div id="texto-banner-record"></div>
+    <div id="texto-banner-record" style="flex:1;"></div>
+    <span style="font-size:11px; opacity:0.8; text-decoration:underline;">Ver</span>
   </div>
 
   <div class="contenedor">
-    <div class="tabs">
+    <!-- CABECERA CON AJUSTES Y CAMBIOS -->
+    <div class="top-bar">
+      <button class="btn-header" onclick="abrirModalAjustes()" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        <span>Ajustes</span>
+      </button>
+
+      <div class="app-brand">
+        <div class="app-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        </div>
+        <span>Comparador</span>
+      </div>
+
+      <button class="btn-header" onclick="abrirModalCambios()" aria-label="Historial de cambios">
+        <svg viewBox="0 0 24 24"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>
+        <span>Cambios</span>
+        <span id="contador-cambios" class="badge-contador">0</span>
+      </button>
+    </div>
+
+    <!-- PESTAÑA 1: AÑADIR -->
+    <div id="tab-escaner" class="seccion-tab activa">
+      <!-- ACORDEÓN 1: ESCANEAR TICKET -->
+      <div id="card-ticket" class="tarjeta acordeon-card abierto">
+        <div class="acordeon-header" onclick="alternarAcordeon('card-ticket')">
+          <div class="acordeon-titulo">
+            <svg viewBox="0 0 24 24"><path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14zM9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"/></svg>
+            <span>Escanear ticket</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+        </div>
+
+        <div class="acordeon-body">
+          <input type="file" id="camara-ticket" accept="image/*" capture="environment" style="display: none;" onchange="procesarArchivo(event)">
+          <label for="camara-ticket" class="btn-camara-principal">
+            <svg viewBox="0 0 24 24"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+            Hacer foto al ticket
+          </label>
+
+          <div class="grid-botones-secundarios">
+            <input type="file" id="pdf-ticket" accept="application/pdf" style="display: none;" onchange="procesarArchivo(event)">
+            <label for="pdf-ticket" class="btn-secundario-neon">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+              PDF
+            </label>
+
+            <input type="file" id="galeria-ticket" accept="image/*" style="display: none;" onchange="procesarArchivo(event)">
+            <label for="galeria-ticket" class="btn-secundario-neon">
+              <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+              Galería
+            </label>
+          </div>
+
+          <details class="desplegable-texto">
+            <summary>
+              <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              O pegar texto copiado del ticket
+            </summary>
+            <textarea id="texto-pegado" rows="4" placeholder="Pega aquí el texto copiado de tu ticket..." style="margin-top:10px;"></textarea>
+            <button class="btn-principal" onclick="procesarTextoPegado()">Extraer productos del texto</button>
+          </details>
+          
+          <p id="estado-ocr" style="font-size: 13px; color: #34D399; text-align: center; margin: 10px 0 0 0; font-weight: 600;"></p>
+
+          <div id="zona-revision" style="display: none; margin-top: 14px; border-top: 1px solid #262C36; padding-top: 14px;">
+            <input id="super-ticket" list="lista-supers-guardados" placeholder="¿De qué súper es? (ej. Mercadona, Lidl)">
+            <p style="font-size: 12px; color: #8B949E; margin-top: 0; margin-bottom: 8px;">Revisa nombres, unidades (packs) y precios unitarios:</p>
+            <div id="lista-detectados"></div>
+            <button class="btn-principal" style="margin-top: 10px;" onclick="guardarTicketCompleto()">Guardar productos del ticket</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACORDEÓN 2: PRODUCTO SUELTO Y CÓDIGO DE BARRAS -->
+      <div id="card-suelto" class="tarjeta acordeon-card">
+        <div class="acordeon-header" onclick="alternarAcordeon('card-suelto')">
+          <div class="acordeon-titulo">
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            <span>Añadir o consultar suelto</span>
+          </div>
+          <div class="acordeon-acciones">
+            <button type="button" class="btn-atajo-barras" onclick="event.stopPropagation(); abrirEscanerDirecto();">
+              <svg viewBox="0 0 24 24"><path d="M2 6h2v12H2V6zm3 0h1v12H5V6zm2 0h3v12H7V6zm4 0h1v12h-1V6zm3 0h2v12h-2V6zm3 0h1v12h-1V6zm2 0h3v12h-3V6z"/></svg>
+              Barras
+            </button>
+            <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </div>
+        </div>
+
+        <div class="acordeon-body">
+          <button type="button" id="btn-abrir-barras" class="btn-secundario-neon" style="width:100%; margin-bottom:10px;" onclick="toggleEscanerBarras()">
+            <svg viewBox="0 0 24 24"><path d="M2 6h2v12H2V6zm3 0h1v12H5V6zm2 0h3v12H7V6zm4 0h1v12h-1V6zm3 0h2v12h-2V6zm3 0h1v12h-1V6zm2 0h3v12h-3V6z"/></svg>
+            <span id="txt-btn-barras">Escanear código de barras</span>
+          </button>
+
+          <div id="visor-barras" class="visor-barras">
+            <div id="lector-qr-barras" style="width:100%;"></div>
+          </div>
+
+          <div id="resultado-barras" class="resultado-barras"></div>
+
+          <input type="hidden" id="codigo-barras-actual" value="">
+          <input id="prod" list="lista-productos-guardados" placeholder="Producto (ej. Leche)">
+          <input id="super" list="lista-supers-guardados" placeholder="Supermercado (ej. Mercadona)">
+          
+          <div class="grid-dos-inputs">
+            <input id="unidades-suelto" type="number" min="1" step="1" value="1" placeholder="Unidades (ej. 1)">
+            <input id="precio" type="number" step="0.01" placeholder="Precio total €">
+          </div>
+
+          <button class="btn-principal" onclick="guardar()">Guardar suelto</button>
+          <div id="aviso-suelto" class="aviso-ok"></div>
+        </div>
+      </div>
+
+      <datalist id="lista-productos-guardados"></datalist>
+      <datalist id="lista-supers-guardados"></datalist>
+    </div>
+
+    <!-- PESTAÑA 2: COMPARADOR -->
+    <div id="tab-comparador" class="seccion-tab">
+      <div class="tarjeta" style="padding-bottom: 12px;">
+        <div class="segmented-control">
+          <button id="seg-por-producto" class="seg-btn activo" onclick="cambiarModoComparador('producto')">Por producto</button>
+          <button id="seg-por-super" class="seg-btn" onclick="cambiarModoComparador('super')">Por súper</button>
+        </div>
+        <input id="busqueda" placeholder="Buscar producto o supermercado..." oninput="renderizarComparador()" style="margin-bottom: 10px;">
+        <div class="leyenda-colores">
+          <span><i class="punto-color" style="background:#34D399;"></i>Más barato</span>
+          <span><i class="punto-color" style="background:#FBBF24;"></i>Intermedio</span>
+          <span><i class="punto-color" style="background:#F85149;"></i>Más caro</span>
+        </div>
+      </div>
+      <div id="contenedor-comparador"></div>
+    </div>
+
+    <!-- PESTAÑA 3: LISTA DE LA COMPRA -->
+    <div id="tab-lista" class="seccion-tab">
+      <div class="tarjeta">
+        <h3>
+          <svg viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>
+          Mi lista de la compra
+        </h3>
+        <div class="fila-añadir-lista">
+          <div class="wrapper-input-lista">
+            <input id="input-lista" autocomplete="off" placeholder="Escribe para buscar o añadir..." oninput="mostrarSugerenciasLista()" onfocus="mostrarSugerenciasLista()" onkeypress="if(event.key==='Enter') añadirALista()">
+            <div id="sugerencias-lista" class="sugerencias-dropdown"></div>
+          </div>
+          <button class="btn-principal" onclick="añadirALista()">+</button>
+        </div>
+
+        <div class="barra-opciones-lista">
+          <label class="switch-label">
+            <input type="checkbox" id="check-agrupar-super" onchange="renderizarLista()">
+            <span>Agrupar por súper</span>
+          </label>
+          <span id="contador-items-lista"></span>
+        </div>
+
+        <div id="contenedor-lista"></div>
+        <div id="resumen-lista" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #262C36; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
+  <nav class="bottom-tabs">
+    <div class="bottom-tabs-inner">
       <button class="tab-btn activa" onclick="cambiarTab('tab-escaner', this)">
         <svg viewBox="0 0 24 24"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
         <span>Añadir</span>
@@ -138,119 +836,145 @@
         <span>Lista</span>
       </button>
     </div>
-    <div id="tab-escaner" class="seccion-tab activa">
-      <div class="tarjeta">
+  </nav>
+
+  <!-- MODAL DE MODIFICACIONES DE PRECIOS -->
+  <div id="modal-cambios" class="modal-overlay" onclick="if(event.target===this) cerrarModales()">
+    <div class="modal-sheet">
+      <div class="modal-header">
         <h3>
-          <svg viewBox="0 0 24 24"><path d="M19.5 3.5L18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2l-1.5 1.5zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11v14zM9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"/></svg>
-          Escanear ticket
+          <svg viewBox="0 0 24 24" style="width:19px; height:19px; fill:#34D399;"><path d="M16 18l2.29-2.29-4.88-4.88-4 4L2 7.41 3.41 6l6 6 4-4 6.3 6.29L22 12v6z"/></svg>
+          Modificaciones de precios
         </h3>
-        
-        <input type="file" id="camara-ticket" accept="image/*" capture="environment" style="display: none;" onchange="procesarArchivo(event)">
-        <label for="camara-ticket" class="btn-camara-principal">
-          <svg viewBox="0 0 24 24"><path d="M9 3L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2h-3.17L15 3H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          Hacer foto al ticket
-        </label>
-
-        <div class="grid-botones-secundarios">
-          <input type="file" id="pdf-ticket" accept="application/pdf" style="display: none;" onchange="procesarArchivo(event)">
-          <label for="pdf-ticket" class="btn-secundario-neon">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-            PDF
-          </label>
-
-          <input type="file" id="galeria-ticket" accept="image/*" style="display: none;" onchange="procesarArchivo(event)">
-          <label for="galeria-ticket" class="btn-secundario-neon">
-            <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
-            Galería
-          </label>
-        </div>
-
-        <details class="desplegable-texto">
-          <summary>
-            <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-            O pegar texto copiado del ticket
-          </summary>
-          <textarea id="texto-pegado" rows="4" placeholder="Pega aquí el texto copiado de tu ticket..." style="margin-top:10px;"></textarea>
-          <button class="btn-principal" onclick="procesarTextoPegado()">Extraer productos del texto</button>
-        </details>
-        
-        <p id="estado-ocr" style="font-size: 13px; color: #34D399; text-align: center; margin: 12px 0 0 0; font-weight: 600;"></p>
-
-        <div id="zona-revision" style="display: none; margin-top: 15px; border-top: 1px solid #262C36; padding-top: 15px;">
-          <input id="super-ticket" placeholder="¿De qué súper es? (ej. Mercadona, Lidl)">
-          <p style="font-size: 13px; color: #8B949E; margin-top: 0;">Revisa los nombres antes de guardar:</p>
-          <div id="lista-detectados"></div>
-          <button class="btn-principal" style="margin-top: 10px;" onclick="guardarTicketCompleto()">Guardar productos del ticket</button>
-        </div>
+        <button class="btn-cerrar-modal" onclick="cerrarModales()">✕</button>
       </div>
-
-      <div class="tarjeta">
-        <h3>Añadir producto suelto</h3>
-        <input id="prod" placeholder="Producto (ej. Leche)">
-        <input id="super" placeholder="Supermercado (ej. Mercadona)">
-        <input id="precio" type="number" step="0.01" placeholder="Precio en € (ej. 0.80)">
-        <button class="btn-principal" onclick="guardar()">Guardar suelto</button>
-        <div id="aviso-suelto" class="aviso-ok"></div>
-      </div>
+      <div id="lista-cambios-modal"></div>
+      <p id="pie-limpiar-cambios" style="text-align:center; margin-top:14px; margin-bottom:0;"></p>
     </div>
+  </div>
 
-    <div id="tab-comparador" class="seccion-tab">
-      <div class="tarjeta" style="padding-bottom: 14px;">
-        <input id="busqueda" placeholder="Buscar palabra clave (ej. pavo, leche)..." oninput="renderizarComparador()" style="margin-bottom: 10px;">
-        <div class="leyenda-colores">
-          <span><i class="punto-color" style="background:#34D399;"></i>Más barato</span>
-          <span><i class="punto-color" style="background:#FBBF24;"></i>Intermedio</span>
-          <span><i class="punto-color" style="background:#F85149;"></i>Más caro</span>
-        </div>
-      </div>
-      <div id="contenedor-comparador"></div>
-      <p style="text-align:center; margin-top:20px;">
-        <a href="#" onclick="vaciarTodo(); return false;" style="color:#F85149; font-size:13px; text-decoration:none; opacity:0.85;">Vaciar historial de precios</a>
-      </p>
-    </div>
-
-    <div id="tab-lista" class="seccion-tab">
-      <div class="tarjeta">
+  <!-- MODAL DE AJUSTES (COPIA DE SEGURIDAD + TRIPLE SEGURIDAD BORRADO) -->
+  <div id="modal-ajustes" class="modal-overlay" onclick="if(event.target===this) cerrarModales()">
+    <div class="modal-sheet">
+      <div class="modal-header">
         <h3>
-          <svg viewBox="0 0 24 24"><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z"/></svg>
-          Mi lista de la compra
+          <svg viewBox="0 0 24 24" style="width:19px; height:19px; fill:#34D399;"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          Ajustes y datos
         </h3>
-        <div class="fila-añadir-lista">
-          <input id="input-lista" placeholder="Ej. Leche, pavo, plátanos..." onkeypress="if(event.key==='Enter') añadirALista()">
-          <button class="btn-principal" onclick="añadirALista()">+</button>
+        <button class="btn-cerrar-modal" onclick="cerrarModales()">✕</button>
+      </div>
+
+      <div class="bloque-ajuste">
+        <h4>Copia de seguridad (JSON)</h4>
+        <p>Descarga todos tus productos, precios, códigos de barras y lista en un archivo para restaurarlos si cambias de móvil o actualizas la app.</p>
+        <div class="grid-botones-secundarios" style="margin-top:0;">
+          <button type="button" class="btn-secundario-neon" onclick="exportarCopiaJSON()">Exportar copia</button>
+          <label for="input-importar-json" class="btn-secundario-neon" style="margin:0;">Importar copia</label>
+          <input type="file" id="input-importar-json" accept=".json,application/json" style="display:none;" onchange="importarCopiaJSON(event)">
         </div>
-        <div id="contenedor-lista" style="margin-top: 12px;"></div>
-        <div id="resumen-lista" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #262C36; display: flex; justify-content: space-between; font-size: 14px; font-weight: 600;"></div>
+        <div id="aviso-ajustes" class="aviso-ok"></div>
+      </div>
+
+      <div class="bloque-ajuste zona-peligro">
+        <h4 style="color:#F85149;">Zona de peligro</h4>
+        <p>Elimina de forma permanente todo el historial de productos, precios y variaciones guardadas en este navegador.</p>
+        <button type="button" class="btn-peligro" onclick="mostrarConfirmacionBorrado()">Vaciar historial de precios...</button>
+
+        <div id="caja-confirmar-borrado" class="caja-confirmar-borrado">
+          <p id="texto-aviso-borrado" style="color:#F3F4F6; font-weight:600; margin-bottom:8px;"></p>
+          <input id="input-palabra-borrar" placeholder="Escribe BORRAR en mayúsculas" oninput="validarPalabraBorrar()" style="border-color:#F85149; margin-bottom:8px;">
+          <button type="button" id="btn-ejecutar-borrado" class="btn-peligro-solido" disabled onclick="ejecutarBorradoTotal()">Confirmar borrado total</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- LIBRERÍAS EXTERNAS -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
   <script>
     let historialCompras = [];
     let listaCompra = [];
+    let historialModificaciones = [];
+    let modoComparador = "producto";
     let temporizadorBanner = null;
+    let html5QrCode = null;
+    let escaneandoBarras = false;
 
     try {
       historialCompras = JSON.parse(localStorage.getItem("mis_compras")) || [];
       listaCompra = JSON.parse(localStorage.getItem("mi_lista_compra")) || [];
+      historialModificaciones = JSON.parse(localStorage.getItem("historial_modificaciones")) || [];
     } catch (e) {}
+
+    // NORMALIZACIÓN INTELIGENTE (SIN TILDES, SIN MAYÚSCULAS NI ESPACIOS DOBLES)
+    function normalizarClave(texto) {
+      return (texto || "")
+        .toString()
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "");
+    }
+
+    function formatearNombreLimpio(texto) {
+      let limpio = (texto || "").toString().trim().replace(/\s+/g, " ");
+      if (!limpio) return "";
+      return limpio.charAt(0).toUpperCase() + limpio.slice(1);
+    }
 
     function guardarEnMemoria() {
       try {
         localStorage.setItem("mis_compras", JSON.stringify(historialCompras));
         localStorage.setItem("mi_lista_compra", JSON.stringify(listaCompra));
+        localStorage.setItem("historial_modificaciones", JSON.stringify(historialModificaciones));
       } catch (e) {}
+      actualizarDatalists();
+      actualizarBadgeCambios();
     }
 
-    function mostrarBannerRecord(titulo, detalle) {
+    function actualizarBadgeCambios() {
+      const badge = document.getElementById("contador-cambios");
+      if (badge) badge.textContent = historialModificaciones.length;
+    }
+
+    function actualizarDatalists() {
+      const dlProd = document.getElementById("lista-productos-guardados");
+      const dlSuper = document.getElementById("lista-supers-guardados");
+      if (!dlProd || !dlSuper) return;
+
+      const mapaProds = new Map();
+      const mapaSupers = new Map();
+
+      historialCompras.forEach(item => {
+        const kP = normalizarClave(item.producto);
+        if (kP && !mapaProds.has(kP)) mapaProds.set(kP, item.producto);
+        const kS = normalizarClave(item.supermercado);
+        if (kS && !mapaSupers.has(kS)) mapaSupers.set(kS, item.supermercado);
+      });
+
+      dlProd.innerHTML = Array.from(mapaProds.values())
+        .sort()
+        .map(p => `<option value="${p}">`)
+        .join("");
+
+      dlSuper.innerHTML = Array.from(mapaSupers.values())
+        .sort()
+        .map(s => `<option value="${s}">`)
+        .join("");
+    }
+
+    function mostrarBannerRecord(titulo, detalle, esSubida = false) {
       let banner = document.getElementById("banner-record");
       let texto = document.getElementById("texto-banner-record");
+      banner.classList.toggle("subida", esSubida);
       texto.innerHTML = `<strong>${titulo}</strong><span>${detalle}</span>`;
       banner.style.display = "flex";
       if (temporizadorBanner) clearTimeout(temporizadorBanner);
-      temporizadorBanner = setTimeout(() => { banner.style.display = "none"; }, 5000);
+      temporizadorBanner = setTimeout(() => { banner.style.display = "none"; }, 5500);
     }
 
     function mostrarAviso(idElemento, texto, tipo = "ok") {
@@ -278,14 +1002,57 @@
       if (idTab === "tab-lista") renderizarLista();
     }
 
-    function registrarProductoInteligente(nombre, supermercado, precioNuevo) {
-      let prodNorm = nombre.trim().toLowerCase();
-      let superNorm = supermercado.trim().toLowerCase();
+    function alternarAcordeon(idCard) {
+      const cards = ["card-ticket", "card-suelto"];
+      cards.forEach(id => {
+        const el = document.getElementById(id);
+        if (id === idCard) {
+          el.classList.toggle("abierto");
+        } else {
+          el.classList.remove("abierto");
+        }
+      });
+    }
+
+    function abrirEscanerDirecto() {
+      document.getElementById("card-ticket").classList.remove("abierto");
+      document.getElementById("card-suelto").classList.add("abierto");
+      if (!escaneandoBarras) toggleEscanerBarras();
+    }
+
+    function registrarModificacionPrecio(producto, supermercado, precioAnterior, precioNuevo) {
+      const diff = precioNuevo - precioAnterior;
+      const pct = precioAnterior > 0 ? (diff / precioAnterior) * 100 : 0;
+      historialModificaciones.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        producto,
+        supermercado,
+        precioAnterior,
+        precioNuevo,
+        diferencia: diff,
+        porcentaje: pct,
+        fecha: new Date().toLocaleDateString()
+      });
+      if (historialModificaciones.length > 60) {
+        historialModificaciones = historialModificaciones.slice(0, 60);
+      }
+    }
+
+    function registrarProductoInteligente(nombre, supermercado, precioNuevo, codigoBarras = "") {
+      let prodNorm = normalizarClave(nombre);
+      let superNorm = normalizarClave(supermercado);
+      let nombreLimpio = formatearNombreLimpio(nombre);
+      let superLimpio = formatearNombreLimpio(supermercado);
       let hoy = new Date().toLocaleDateString();
 
-      // Busca el mínimo anterior exacto o por palabra coincidente
+      const existenteNombre = historialCompras.find(i => normalizarClave(i.producto) === prodNorm);
+      if (existenteNombre) nombreLimpio = existenteNombre.producto;
+
+      const existenteSuper = historialCompras.find(i => normalizarClave(i.supermercado) === superNorm);
+      if (existenteSuper) superLimpio = existenteSuper.supermercado;
+
       let similares = historialCompras.filter(item => {
-        let p = item.producto.trim().toLowerCase();
+        let p = normalizarClave(item.producto);
         return p === prodNorm || p.includes(prodNorm) || prodNorm.includes(p);
       });
       let minimoAnterior = similares.length > 0
@@ -293,66 +1060,197 @@
         : null;
 
       let indiceExistente = historialCompras.findIndex(
-        item => item.producto.trim().toLowerCase() === prodNorm &&
-                item.supermercado.trim().toLowerCase() === superNorm
+        item => normalizarClave(item.producto) === prodNorm &&
+                normalizarClave(item.supermercado) === superNorm
       );
 
       let esNuevoRecord = minimoAnterior !== null && precioNuevo < minimoAnterior;
 
       if (indiceExistente !== -1) {
         let registroActual = historialCompras[indiceExistente];
+        registroActual.vecesComprado = (registroActual.vecesComprado || 1) + 1;
+        if (codigoBarras) registroActual.codigoBarras = codigoBarras;
+
         if (Math.abs(registroActual.precio - precioNuevo) < 0.001) {
           return { estado: "duplicado", record: false };
         }
-        historialCompras[indiceExistente].precio = precioNuevo;
-        historialCompras[indiceExistente].fecha = hoy;
-        historialCompras[indiceExistente].producto = nombre.trim();
-        return { estado: "actualizado", record: esNuevoRecord, anterior: minimoAnterior };
+
+        let precioPrevio = registroActual.precio;
+        registrarModificacionPrecio(nombreLimpio, superLimpio, precioPrevio, precioNuevo);
+
+        registroActual.precio = precioNuevo;
+        registroActual.fecha = hoy;
+        registroActual.producto = nombreLimpio;
+        registroActual.supermercado = superLimpio;
+
+        return {
+          estado: "actualizado",
+          record: esNuevoRecord,
+          anterior: minimoAnterior,
+          precioPrevioSuper: precioPrevio,
+          productoFinal: nombreLimpio,
+          superFinal: superLimpio
+        };
       } else {
         historialCompras.push({
           id: Date.now() + Math.floor(Math.random() * 1000),
-          producto: nombre.trim(),
-          supermercado: supermercado.trim(),
+          producto: nombreLimpio,
+          supermercado: superLimpio,
           precio: precioNuevo,
-          fecha: hoy
+          fecha: hoy,
+          codigoBarras: codigoBarras || "",
+          vecesComprado: 1
         });
-        return { estado: "nuevo", record: esNuevoRecord, anterior: minimoAnterior };
+        return {
+          estado: "nuevo",
+          record: esNuevoRecord,
+          anterior: minimoAnterior,
+          productoFinal: nombreLimpio,
+          superFinal: superLimpio
+        };
       }
     }
 
     function guardar() {
       let producto = document.getElementById("prod").value.trim();
       let supermercado = document.getElementById("super").value.trim();
-      let precio = parseFloat(document.getElementById("precio").value.replace(",", "."));
+      let unidades = parseInt(document.getElementById("unidades-suelto").value, 10);
+      if (isNaN(unidades) || unidades < 1) unidades = 1;
+      let precioTotal = parseFloat(document.getElementById("precio").value.replace(",", "."));
+      let codigoBarras = document.getElementById("codigo-barras-actual").value.trim();
 
-      if (!producto || !supermercado || isNaN(precio)) {
-        mostrarAviso("aviso-suelto", "Rellena producto, súper y precio", "error");
+      if (!producto || !supermercado || isNaN(precioTotal) || precioTotal <= 0) {
+        mostrarAviso("aviso-suelto", "Rellena producto, súper y precio válido", "error");
         return;
       }
 
-      let resultado = registrarProductoInteligente(producto, supermercado, precio);
+      let precioUnitario = Math.round((precioTotal / unidades) * 100) / 100;
+      let resultado = registrarProductoInteligente(producto, supermercado, precioUnitario, codigoBarras);
       guardarEnMemoria();
 
       document.getElementById("prod").value = "";
       document.getElementById("super").value = "";
+      document.getElementById("unidades-suelto").value = "1";
       document.getElementById("precio").value = "";
+      document.getElementById("codigo-barras-actual").value = "";
+      document.getElementById("resultado-barras").style.display = "none";
+
+      let etiquetaPack = unidades > 1 ? ` (${unidades} ud. → ${precioUnitario.toFixed(2)} €/ud.)` : ` (${precioUnitario.toFixed(2)} €)`;
 
       if (resultado.estado === "duplicado") {
-        mostrarAviso("aviso-suelto", "Ya estaba guardado en " + supermercado + " a " + precio.toFixed(2) + " €", "error");
+        mostrarAviso("aviso-suelto", "Sin cambios en " + supermercado + etiquetaPack, "error");
       } else if (resultado.estado === "actualizado") {
-        mostrarAviso("aviso-suelto", "Precio actualizado: " + producto + " (" + precio.toFixed(2) + " €)", "ok");
-      } else {
-        mostrarAviso("aviso-suelto", "Guardado: " + producto + " (" + precio.toFixed(2) + " €)", "ok");
-      }
-
-      if (resultado.record) {
+        mostrarAviso("aviso-suelto", "Precio actualizado: " + resultado.productoFinal + etiquetaPack, "ok");
+        const subio = precioUnitario > resultado.precioPrevioSuper;
         mostrarBannerRecord(
-          "¡Nuevo precio más bajo registrado!",
-          `${producto} en ${supermercado} a ${precio.toFixed(2)} € (antes ${resultado.anterior.toFixed(2)} €)`
+          subio ? "Subida de precio detectada" : "Bajada de precio detectada",
+          `${resultado.productoFinal} en ${resultado.superFinal}: ${resultado.precioPrevioSuper.toFixed(2)} € → ${precioUnitario.toFixed(2)} €`,
+          subio
         );
+      } else {
+        mostrarAviso("aviso-suelto", "Guardado: " + resultado.productoFinal + etiquetaPack, "ok");
+        if (resultado.record) {
+          mostrarBannerRecord(
+            "¡Nuevo precio más bajo registrado!",
+            `${resultado.productoFinal} en ${resultado.superFinal} a ${precioUnitario.toFixed(2)} € (antes ${resultado.anterior.toFixed(2)} €)`,
+            false
+          );
+        }
       }
     }
 
+    // ESCÁNER DE CÓDIGO DE BARRAS + OPEN FOOD FACTS
+    async function toggleEscanerBarras() {
+      const visor = document.getElementById("visor-barras");
+      const txtBtn = document.getElementById("txt-btn-barras");
+
+      if (escaneandoBarras && html5QrCode) {
+        try {
+          await html5QrCode.stop();
+          html5QrCode.clear();
+        } catch (e) {}
+        visor.style.display = "none";
+        txtBtn.textContent = "Escanear código de barras";
+        escaneandoBarras = false;
+        return;
+      }
+
+      if (typeof Html5Qrcode === "undefined") {
+        mostrarAviso("aviso-suelto", "No se cargó el lector de cámara.", "error");
+        return;
+      }
+
+      visor.style.display = "block";
+      txtBtn.textContent = "Cerrar cámara";
+      escaneandoBarras = true;
+
+      html5QrCode = new Html5Qrcode("lector-qr-barras");
+      try {
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 250, height: 140 } },
+          async (codigoDetectado) => {
+            await toggleEscanerBarras();
+            procesarCodigoBarras(codigoDetectado);
+          }
+        );
+      } catch (err) {
+        visor.style.display = "none";
+        txtBtn.textContent = "Escanear código de barras";
+        escaneandoBarras = false;
+        mostrarAviso("aviso-suelto", "Permite el acceso a la cámara para escanear.", "error");
+      }
+    }
+
+    async function procesarCodigoBarras(ean) {
+      const cajaRes = document.getElementById("resultado-barras");
+      document.getElementById("codigo-barras-actual").value = ean;
+      cajaRes.style.display = "block";
+      cajaRes.innerHTML = `<span style="color:#8B949E;">Código <strong style="color:#F3F4F6;">${ean}</strong> leído. Buscando datos...</span>`;
+
+      const coincidenciasLocales = historialCompras
+        .filter(item => item.codigoBarras === ean)
+        .sort((a, b) => a.precio - b.precio);
+
+      let htmlPrecios = "";
+      if (coincidenciasLocales.length > 0) {
+        document.getElementById("prod").value = coincidenciasLocales[0].producto;
+        const lista = coincidenciasLocales
+          .map(o => `<div>• <strong>${o.supermercado}:</strong> ${o.precio.toFixed(2)} € <small style="opacity:0.7;">(${o.fecha || "Hoy"})</small></div>`)
+          .join("");
+        htmlPrecios = `
+          <div style="color:#34D399; font-weight:700; margin-bottom:4px;">Precios guardados para este código:</div>
+          ${lista}
+        `;
+      } else {
+        htmlPrecios = `<div style="color:#FBBF24;">Aún no tienes precios guardados para este código.</div>`;
+      }
+
+      try {
+        const resp = await fetch(`https://world.openfoodfacts.org/api/v2/product/${ean}.json`);
+        const data = await resp.json();
+        if (data.status === 1 && data.product) {
+          const nombreOFF = data.product.product_name_es || data.product.product_name || "";
+          const marcaOFF = data.product.brands ? data.product.brands.split(",")[0].trim() : "";
+          const nombreCompleto = [nombreOFF, marcaOFF].filter(Boolean).join(" - ");
+          if (nombreCompleto && !document.getElementById("prod").value) {
+            document.getElementById("prod").value = nombreCompleto;
+          }
+          cajaRes.innerHTML = `
+            <div style="font-size:12px; color:#8B949E; margin-bottom:6px;">EAN: ${ean}${nombreCompleto ? " · " + nombreCompleto : ""}</div>
+            ${htmlPrecios}
+          `;
+          return;
+        }
+      } catch (e) {}
+
+      cajaRes.innerHTML = `
+        <div style="font-size:12px; color:#8B949E; margin-bottom:6px;">EAN: ${ean}</div>
+        ${htmlPrecios}
+      `;
+    }
+
+    // OCR FOTO / PDF / TEXTO CON DETECCIÓN DE PACKS
     async function procesarArchivo(evento) {
       let archivo = evento.target.files[0];
       let estado = document.getElementById("estado-ocr");
@@ -432,40 +1330,89 @@
         document.getElementById("texto-pegado").value = "";
       }
     }
+
     function extraerProductos(textoCrudo) {
-      let lineas = textoCrudo.split("\n");
+      let lineas = textoCrudo.split("\n").map(l => l.trim()).filter(Boolean);
       let listaDiv = document.getElementById("lista-detectados");
       let encontrados = 0;
       let palabrasIgnorar = ["total", "iva", "tarjeta", "efectivo", "cambio", "importe", "base", "cuota", "descuento", "ahorro", "entrega", "autorizacion", "operacion"];
 
-      lineas.forEach(linea => {
-        let limpia = linea.trim();
+      for (let i = 0; i < lineas.length; i++) {
+        let limpia = lineas[i];
+
+        if (/^\d+\s*[xX*]\s*\d+[.,]\d{2}/.test(limpia)) continue;
+
         let coincidencia = limpia.match(/^(.+?)\s+(\d+[.,]\d{2})\s*[€A-Za-z]?$/);
+        if (!coincidencia) continue;
 
-        if (coincidencia) {
-          let nombre = coincidencia[1].trim().replace(/^\d+\s+/, "");
-          let precio = parseFloat(coincidencia[2].replace(",", "."));
-          let esBasura = palabrasIgnorar.some(p => nombre.toLowerCase().includes(p));
+        let textoIzq = coincidencia[1].trim();
+        let totalLinea = parseFloat(coincidencia[2].replace(",", "."));
+        let unidades = 1;
+        let nombre = textoIzq;
 
-          if (!esBasura && nombre.length > 2 && precio > 0) {
-            encontrados++;
-            let fila = document.createElement("div");
-            fila.className = "fila-revision";
-            fila.innerHTML = `
-              <input class="input-nombre" value="${nombre}" placeholder="Nombre estándar">
-              <input class="input-precio" type="number" step="0.01" value="${precio.toFixed(2)}">
-              <button class="btn-borrar" onclick="this.parentElement.remove()">✕</button>
-            `;
-            listaDiv.appendChild(fila);
+        // Caso A: "3 Leche entera 2,70"
+        let matchInicio = textoIzq.match(/^(\d+)\s+(.+)$/);
+        if (matchInicio) {
+          let cant = parseInt(matchInicio[1], 10);
+          if (cant > 1 && cant <= 50) {
+            unidades = cant;
+            nombre = matchInicio[2].trim();
           }
         }
-      });
+
+        // Caso B: "Yogur natural 2 x 1,25 2,50" o "Yogur 2 UD 1,25 2,50"
+        let matchInlinePack = nombre.match(/^(.+?)\s+(\d+)\s*(?:x|X|\*|ud\.?|uds\.?)\s*\d+[.,]\d{2}$/i);
+        if (matchInlinePack) {
+          nombre = matchInlinePack[1].trim();
+          unidades = parseInt(matchInlinePack[2], 10) || 1;
+        }
+
+        // Caso C: Línea siguiente tipo Mercadona "2 x 1,25"
+        if (i + 1 < lineas.length) {
+          let matchSiguiente = lineas[i + 1].match(/^(\d+)\s*[xX*]\s*(\d+[.,]\d{2})/);
+          if (matchSiguiente) {
+            unidades = parseInt(matchSiguiente[1], 10) || 1;
+            i++;
+          }
+        }
+
+        let esBasura = palabrasIgnorar.some(p => normalizarClave(nombre).includes(p));
+        if (!esBasura && nombre.length > 2 && totalLinea > 0) {
+          encontrados++;
+          let unitario = Math.round((totalLinea / unidades) * 100) / 100;
+          let fila = document.createElement("div");
+          fila.className = "fila-revision";
+          fila.innerHTML = `
+            <div class="fila-revision-top">
+              <input class="input-nombre" value="${formatearNombreLimpio(nombre)}" placeholder="Nombre estándar">
+              <button class="btn-borrar" onclick="this.closest('.fila-revision').remove()">✕</button>
+            </div>
+            <div class="fila-revision-bottom">
+              <span>Ud.:</span>
+              <input class="input-uds" type="number" min="1" value="${unidades}" oninput="recalcularFilaTicket(this)">
+              <span>Total €:</span>
+              <input class="input-precio" type="number" step="0.01" value="${totalLinea.toFixed(2)}" oninput="recalcularFilaTicket(this)">
+              <span class="tag-unitario">${unitario.toFixed(2)} €/ud.</span>
+            </div>
+          `;
+          listaDiv.appendChild(fila);
+        }
+      }
 
       if (encontrados === 0) {
         document.getElementById("estado-ocr").textContent = "No detecté precios claros.";
       } else {
         document.getElementById("zona-revision").style.display = "block";
       }
+    }
+
+    function recalcularFilaTicket(input) {
+      const fila = input.closest(".fila-revision");
+      let uds = parseInt(fila.querySelector(".input-uds").value, 10);
+      if (isNaN(uds) || uds < 1) uds = 1;
+      let total = parseFloat(fila.querySelector(".input-precio").value.replace(",", ".")) || 0;
+      let unitario = Math.round((total / uds) * 100) / 100;
+      fila.querySelector(".tag-unitario").textContent = `${unitario.toFixed(2)} €/ud.`;
     }
 
     function guardarTicketCompleto() {
@@ -479,19 +1426,22 @@
       let nuevos = 0;
       let actualizados = 0;
       let omitidos = 0;
-      let records = [];
+      let cambios = [];
 
       filas.forEach(fila => {
         let nombre = fila.querySelector(".input-nombre").value.trim();
-        let precio = parseFloat(fila.querySelector(".input-precio").value.replace(",", "."));
+        let uds = parseInt(fila.querySelector(".input-uds").value, 10);
+        if (isNaN(uds) || uds < 1) uds = 1;
+        let total = parseFloat(fila.querySelector(".input-precio").value.replace(",", "."));
 
-        if (nombre && !isNaN(precio)) {
-          let res = registrarProductoInteligente(nombre, supermercado, precio);
+        if (nombre && !isNaN(total) && total > 0) {
+          let unitario = Math.round((total / uds) * 100) / 100;
+          let res = registrarProductoInteligente(nombre, supermercado, unitario);
           if (res.estado === "nuevo") nuevos++;
-          else if (res.estado === "actualizado") actualizados++;
-          else if (res.estado === "duplicado") omitidos++;
-
-          if (res.record) records.push(nombre + " (" + precio.toFixed(2) + " €)");
+          else if (res.estado === "actualizado") {
+            actualizados++;
+            cambios.push(`${res.productoFinal} (${res.precioPrevioSuper.toFixed(2)}€ → ${unitario.toFixed(2)}€)`);
+          } else if (res.estado === "duplicado") omitidos++;
         }
       });
 
@@ -503,10 +1453,43 @@
       if (omitidos > 0) resumen += `, ${omitidos} sin cambios`;
       document.getElementById("estado-ocr").textContent = resumen;
 
-      if (records.length > 0) {
+      if (cambios.length > 0) {
         mostrarBannerRecord(
-          "¡Nuevo precio más bajo detectado!",
-          records.join(" · ")
+          `${cambios.length} modificación${cambios.length > 1 ? "es" : ""} de precio`,
+          cambios.slice(0, 2).join(" · "),
+          false
+        );
+      }
+    }
+
+    // COMPARADOR (POR PRODUCTO Y POR SÚPER + EDICIÓN RÁPIDA)
+    function cambiarModoComparador(modo) {
+      modoComparador = modo;
+      document.getElementById("seg-por-producto").classList.toggle("activo", modo === "producto");
+      document.getElementById("seg-por-super").classList.toggle("activo", modo === "super");
+      renderizarComparador();
+    }
+
+    function editarPrecioRapido(id) {
+      const item = historialCompras.find(i => i.id === id);
+      if (!item) return;
+      const entrada = prompt(`Nuevo precio unitario (€) para ${item.producto} en ${item.supermercado}:`, item.precio.toFixed(2));
+      if (entrada === null) return;
+      const nuevoPrecio = parseFloat(entrada.replace(",", "."));
+      if (isNaN(nuevoPrecio) || nuevoPrecio <= 0) return;
+
+      if (Math.abs(item.precio - nuevoPrecio) >= 0.001) {
+        const prev = item.precio;
+        registrarModificacionPrecio(item.producto, item.supermercado, prev, nuevoPrecio);
+        item.precio = Math.round(nuevoPrecio * 100) / 100;
+        item.fecha = new Date().toLocaleDateString();
+        guardarEnMemoria();
+        renderizarComparador();
+        const subio = item.precio > prev;
+        mostrarBannerRecord(
+          subio ? "Precio actualizado (subida)" : "Precio actualizado (bajada)",
+          `${item.producto} en ${item.supermercado}: ${prev.toFixed(2)} € → ${item.precio.toFixed(2)} €`,
+          subio
         );
       }
     }
@@ -517,71 +1500,91 @@
       renderizarComparador();
     }
 
-    function vaciarTodo() {
-      historialCompras = [];
-      guardarEnMemoria();
-      renderizarComparador();
-    }
-
     function renderizarComparador() {
-      let filtro = document.getElementById("busqueda").value.trim().toLowerCase();
+      let filtroNorm = normalizarClave(document.getElementById("busqueda").value);
       let contenedor = document.getElementById("contenedor-comparador");
 
-      if (filtro !== "") {
-        let coincidencias = historialCompras
-          .filter(item => item.producto.toLowerCase().includes(filtro))
-          .sort((a, b) => a.precio - b.precio);
-
-        if (coincidencias.length === 0) {
-          contenedor.innerHTML = "<p style='text-align:center; color:#8B949E; font-size:14px;'>No hay productos con «" + filtro + "».</p>";
-          return;
-        }
-
-        let minPrecio = coincidencias[0].precio;
-        let maxPrecio = coincidencias[coincidencias.length - 1].precio;
-
-        let filasHTML = coincidencias.map(oferta => {
-          let claseColor = "color-unico";
-          let etiqueta = "";
-
-          if (coincidencias.length > 1 && minPrecio !== maxPrecio) {
-            if (oferta.precio === minPrecio) { claseColor = "color-barato"; etiqueta = " • Mejor"; }
-            else if (oferta.precio === maxPrecio) { claseColor = "color-caro"; }
-            else { claseColor = "color-medio"; }
-          } else if (coincidencias.length > 1) {
-            claseColor = "color-barato";
-          }
-
-          return `
-            <div class="fila-super ${claseColor}">
-              <div>
-                <strong>${oferta.producto}</strong><br>
-                <span>${oferta.supermercado}</span>
-                <small style="opacity: 0.75; font-size: 11px;"> (${oferta.fecha || 'Hoy'}${etiqueta})</small>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <strong>${oferta.precio.toFixed(2)} €</strong>
-                <button class="btn-borrar" style="width:24px; height:24px; font-size:12px;" onclick="borrarRegistro(${oferta.id})">✕</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        contenedor.innerHTML = `
-          <div class="grupo-producto">
-            <div class="grupo-titulo">
-              <span>Resultados para «${filtro}»</span>
-              <span style="font-size:12px; color:#8B949E; font-weight:normal;">${coincidencias.length} reg.</span>
-            </div>
-            ${filasHTML}
-          </div>
-        `;
+      if (historialCompras.length === 0) {
+        contenedor.innerHTML = "<p style='text-align:center; color:#8B949E; font-size:14px; margin-top:24px;'>No hay productos guardados todavía.</p>";
         return;
       }
 
+      if (modoComparador === "super") {
+        let gruposSuper = {};
+        historialCompras.forEach(item => {
+          if (filtroNorm && !normalizarClave(item.producto).includes(filtroNorm) && !normalizarClave(item.supermercado).includes(filtroNorm)) {
+            return;
+          }
+          let kS = normalizarClave(item.supermercado);
+          if (!gruposSuper[kS]) {
+            gruposSuper[kS] = { nombreSuper: item.supermercado, items: [] };
+          }
+          gruposSuper[kS].items.push(item);
+        });
+
+        let clavesSupers = Object.keys(gruposSuper).sort();
+        if (clavesSupers.length === 0) {
+          contenedor.innerHTML = "<p style='text-align:center; color:#8B949E; font-size:14px;'>No hay resultados para esa búsqueda.</p>";
+          return;
+        }
+
+        let minPorProducto = {};
+        historialCompras.forEach(it => {
+          let kP = normalizarClave(it.producto);
+          if (minPorProducto[kP] === undefined || it.precio < minPorProducto[kP]) {
+            minPorProducto[kP] = it.precio;
+          }
+        });
+
+        contenedor.innerHTML = clavesSupers.map((kS, idx) => {
+          let g = gruposSuper[kS];
+          g.items.sort((a, b) => a.producto.localeCompare(b.producto));
+          let expandido = filtroNorm !== "" || idx === 0 ? "expandido" : "";
+
+          let filas = g.items.map(oferta => {
+            let kP = normalizarClave(oferta.producto);
+            let esElMejor = Math.abs(oferta.precio - minPorProducto[kP]) < 0.001;
+            let clase = esElMejor ? "color-barato" : "color-unico";
+            return `
+              <div class="fila-super ${clase}">
+                <div>
+                  <strong>${oferta.producto}</strong>
+                  <small style="opacity:0.75; font-size:11px; display:block;">${oferta.fecha || 'Hoy'}${esElMejor ? ' · Mejor precio' : ''}</small>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <strong>${oferta.precio.toFixed(2)} €</strong>
+                  <button class="btn-editar-precio" onclick="editarPrecioRapido(${oferta.id})" title="Editar precio">✎</button>
+                  <button class="btn-borrar" style="width:24px; height:24px; font-size:12px;" onclick="borrarRegistro(${oferta.id})">✕</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="grupo-producto ${expandido}">
+              <div class="grupo-resumen" onclick="this.parentElement.classList.toggle('expandido')">
+                <div class="grupo-resumen-izq">
+                  <div class="grupo-nombre">${g.nombreSuper}</div>
+                  <div class="grupo-sub">${g.items.length} producto${g.items.length > 1 ? 's' : ''} registrados</div>
+                </div>
+                <div class="grupo-resumen-der">
+                  <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                </div>
+              </div>
+              <div class="grupo-detalle">${filas}</div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      // MODO POR PRODUCTO (TARJETAS COMPACTAS DESPLEGABLES)
       let grupos = {};
       historialCompras.forEach(item => {
-        let clave = item.producto.trim().toLowerCase();
+        if (filtroNorm && !normalizarClave(item.producto).includes(filtroNorm) && !normalizarClave(item.supermercado).includes(filtroNorm)) {
+          return;
+        }
+        let clave = normalizarClave(item.producto);
         if (!grupos[clave]) {
           grupos[clave] = { nombreVisible: item.producto, ofertas: [] };
         }
@@ -590,21 +1593,23 @@
 
       let clavesOrdenadas = Object.keys(grupos).sort();
       if (clavesOrdenadas.length === 0) {
-        contenedor.innerHTML = "<p style='text-align:center; color:#8B949E; font-size:14px;'>No hay productos guardados todavía.</p>";
+        contenedor.innerHTML = "<p style='text-align:center; color:#8B949E; font-size:14px;'>No hay productos con esa búsqueda.</p>";
         return;
       }
 
       contenedor.innerHTML = clavesOrdenadas.map(clave => {
         let grupo = grupos[clave];
         grupo.ofertas.sort((a, b) => a.precio - b.precio);
-        let minPrecio = grupo.ofertas[0].precio;
+        let mejor = grupo.ofertas[0];
+        let minPrecio = mejor.precio;
         let maxPrecio = grupo.ofertas[grupo.ofertas.length - 1].precio;
+        let expandido = filtroNorm !== "" && clavesOrdenadas.length <= 4 ? "expandido" : "";
 
         let filasHTML = grupo.ofertas.map(oferta => {
           let claseColor = "color-unico";
           let etiqueta = "";
           if (grupo.ofertas.length > 1 && minPrecio !== maxPrecio) {
-            if (oferta.precio === minPrecio) { claseColor = "color-barato"; etiqueta = " • Mejor"; }
+            if (oferta.precio === minPrecio) { claseColor = "color-barato"; etiqueta = " · Mejor"; }
             else if (oferta.precio === maxPrecio) { claseColor = "color-caro"; }
             else { claseColor = "color-medio"; }
           } else if (grupo.ofertas.length > 1) {
@@ -617,8 +1622,9 @@
                 <span>${oferta.supermercado}</span>
                 <small style="opacity: 0.75; font-size: 11px;"> (${oferta.fecha || 'Hoy'}${etiqueta})</small>
               </div>
-              <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:6px;">
                 <strong>${oferta.precio.toFixed(2)} €</strong>
+                <button class="btn-editar-precio" onclick="editarPrecioRapido(${oferta.id})" title="Editar precio">✎</button>
                 <button class="btn-borrar" style="width:24px; height:24px; font-size:12px;" onclick="borrarRegistro(${oferta.id})">✕</button>
               </div>
             </div>
@@ -626,22 +1632,102 @@
         }).join("");
 
         return `
-          <div class="grupo-producto">
-            <div class="grupo-titulo">
-              <span>${grupo.nombreVisible}</span>
-              <span style="font-size:12px; color:#8B949E; font-weight:normal;">${grupo.ofertas.length} reg.</span>
+          <div class="grupo-producto ${expandido}">
+            <div class="grupo-resumen" onclick="this.parentElement.classList.toggle('expandido')">
+              <div class="grupo-resumen-izq">
+                <div class="grupo-nombre">${grupo.nombreVisible}</div>
+                <div class="grupo-sub">${grupo.ofertas.length} súper${grupo.ofertas.length > 1 ? 's' : ''} comparado${grupo.ofertas.length > 1 ? 's' : ''}</div>
+              </div>
+              <div class="grupo-resumen-der">
+                <span class="pill-mejor">${mejor.supermercado} · ${mejor.precio.toFixed(2)} €</span>
+                <svg class="chevron" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+              </div>
             </div>
-            ${filasHTML}
+            <div class="grupo-detalle">${filasHTML}</div>
           </div>
         `;
       }).join("");
     }
 
+    // LISTA DE LA COMPRA CON AUTOCOMPLETADO INTELIGENTE Y AGRUPACIÓN POR SÚPER
+    function obtenerProductosUnicosOrdenados() {
+      const mapa = {};
+      historialCompras.forEach(item => {
+        const k = normalizarClave(item.producto);
+        const usos = item.vecesComprado || 1;
+        if (!mapa[k]) {
+          mapa[k] = {
+            producto: item.producto,
+            mejorPrecio: item.precio,
+            mejorSuper: item.supermercado,
+            totalUsos: usos
+          };
+        } else {
+          mapa[k].totalUsos += usos;
+          if (item.precio < mapa[k].mejorPrecio) {
+            mapa[k].mejorPrecio = item.precio;
+            mapa[k].mejorSuper = item.supermercado;
+          }
+        }
+      });
+
+      return Object.values(mapa).sort((a, b) => {
+        if (b.totalUsos !== a.totalUsos) return b.totalUsos - a.totalUsos;
+        return a.mejorPrecio - b.mejorPrecio;
+      });
+    }
+
+    function mostrarSugerenciasLista() {
+      const input = document.getElementById("input-lista");
+      const dropdown = document.getElementById("sugerencias-lista");
+      const q = normalizarClave(input.value);
+
+      if (!q) {
+        dropdown.style.display = "none";
+        return;
+      }
+
+      const candidatos = obtenerProductosUnicosOrdenados()
+        .filter(p => normalizarClave(p.producto).includes(q))
+        .slice(0, 6);
+
+      if (candidatos.length === 0) {
+        dropdown.style.display = "none";
+        return;
+      }
+
+      dropdown.innerHTML = candidatos.map(c => `
+        <div class="sugerencia-item" onclick="seleccionarSugerenciaLista('${c.producto.replace(/'/g, "\'")}')">
+          <div>
+            <strong style="color:#F3F4F6; font-size:14px;">${c.producto}</strong>
+            ${c.totalUsos >= 2 ? `<span class="tag-habitual">Habitual (${c.totalUsos}x)</span>` : ''}
+            <div style="font-size:12px; color:#8B949E;">Mejor en ${c.mejorSuper}</div>
+          </div>
+          <strong style="color:#34D399; font-size:14px;">${c.mejorPrecio.toFixed(2)} €</strong>
+        </div>
+      `).join("");
+      dropdown.style.display = "block";
+    }
+
+    function seleccionarSugerenciaLista(nombreProducto) {
+      document.getElementById("input-lista").value = nombreProducto;
+      document.getElementById("sugerencias-lista").style.display = "none";
+      añadirALista();
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".wrapper-input-lista")) {
+        const dd = document.getElementById("sugerencias-lista");
+        if (dd) dd.style.display = "none";
+      }
+    });
+
     function añadirALista() {
       let input = document.getElementById("input-lista");
-      let texto = input.value.trim();
+      let texto = formatearNombreLimpio(input.value);
       if (!texto) return;
 
+      document.getElementById("sugerencias-lista").style.display = "none";
       listaCompra.push({ id: Date.now(), texto: texto });
       guardarEnMemoria();
       input.value = "";
@@ -665,52 +1751,218 @@
     }
 
     function buscarMejorOpcion(nombreProducto) {
-      let busq = nombreProducto.toLowerCase();
-      let coincidencias = historialCompras
-        .filter(item => item.producto.toLowerCase().includes(busq))
+      let busq = normalizarClave(nombreProducto);
+      let exactas = historialCompras
+        .filter(item => normalizarClave(item.producto) === busq)
         .sort((a, b) => a.precio - b.precio);
-      return coincidencias.length > 0 ? coincidencias[0] : null;
+      if (exactas.length > 0) return exactas[0];
+
+      let parciales = historialCompras
+        .filter(item => normalizarClave(item.producto).includes(busq) || busq.includes(normalizarClave(item.producto)))
+        .sort((a, b) => a.precio - b.precio);
+      return parciales.length > 0 ? parciales[0] : null;
+    }
+
+    function renderizarItemListaHTML(item, mejor) {
+      let badgeHTML = mejor
+        ? `<span class="badge-tienda">${mejor.supermercado}: ${mejor.precio.toFixed(2)} €</span>`
+        : `<span class="badge-sin-datos">Sin precio guardado</span>`;
+
+      return `
+        <div class="item-lista">
+          <button class="check-compra" onclick="marcarCompradoYQuitar(${item.id}, this)" aria-label="Marcar como comprado">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </button>
+          <div style="flex:1;">
+            <div style="font-weight:600; font-size:15px; color:#F3F4F6;">${item.texto}</div>
+            ${badgeHTML}
+          </div>
+          <button class="btn-borrar" onclick="borrarDeLista(${item.id})">✕</button>
+        </div>
+      `;
     }
 
     function renderizarLista() {
       let contenedor = document.getElementById("contenedor-lista");
       let resumen = document.getElementById("resumen-lista");
+      let contadorItems = document.getElementById("contador-items-lista");
+      let agruparPorSuper = document.getElementById("check-agrupar-super").checked;
+
+      contadorItems.textContent = listaCompra.length > 0 ? `${listaCompra.length} art.` : "";
 
       if (listaCompra.length === 0) {
-        contenedor.innerHTML = "<p style='color:#8B949E; font-size:14px; text-align:center;'>Tu lista está vacía.</p>";
+        contenedor.innerHTML = "<p style='color:#8B949E; font-size:14px; text-align:center; margin-top:14px;'>Tu lista está vacía.</p>";
         resumen.innerHTML = "";
         return;
       }
 
       let totalEstimado = 0;
-
-      contenedor.innerHTML = listaCompra.map(item => {
+      let itemsEnriquecidos = listaCompra.map(item => {
         let mejor = buscarMejorOpcion(item.texto);
         if (mejor) totalEstimado += mejor.precio;
+        return { item, mejor };
+      });
 
-        let badgeHTML = mejor
-          ? `<span class="badge-tienda">${mejor.supermercado}: ${mejor.precio.toFixed(2)} €</span>`
-          : `<span class="badge-sin-datos">Sin precio guardado</span>`;
+      if (agruparPorSuper) {
+        let grupos = {};
+        itemsEnriquecidos.forEach(({ item, mejor }) => {
+          let nombreGrupo = mejor ? mejor.supermercado : "Sin súper asignado";
+          let clave = normalizarClave(nombreGrupo);
+          if (!grupos[clave]) grupos[clave] = { titulo: nombreGrupo, subtotal: 0, lista: [] };
+          if (mejor) grupos[clave].subtotal += mejor.precio;
+          grupos[clave].lista.push({ item, mejor });
+        });
 
-        return `
-          <div class="item-lista">
-            <button class="check-compra" onclick="marcarCompradoYQuitar(${item.id}, this)" aria-label="Marcar como comprado">
-              <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            </button>
-            <div style="flex:1;">
-              <div style="font-weight:600; font-size:15px; text-transform:capitalize; color:#F3F4F6;">${item.texto}</div>
-              ${badgeHTML}
+        contenedor.innerHTML = Object.values(grupos).map(g => `
+          <div class="grupo-super-lista">
+            <div class="grupo-super-header">
+              <span>${g.titulo} (${g.lista.length})</span>
+              <span>${g.subtotal > 0 ? g.subtotal.toFixed(2) + " €" : "—"}</span>
             </div>
-            <button class="btn-borrar" onclick="borrarDeLista(${item.id})">✕</button>
+            ${g.lista.map(({ item, mejor }) => renderizarItemListaHTML(item, mejor)).join("")}
           </div>
-        `;
-      }).join("");
+        `).join("");
+      } else {
+        contenedor.innerHTML = itemsEnriquecidos
+          .map(({ item, mejor }) => renderizarItemListaHTML(item, mejor))
+          .join("");
+      }
 
       resumen.innerHTML = `
         <span style="color:#8B949E;">Total estimado pendiente:</span>
         <span style="color:#34D399;">${totalEstimado.toFixed(2)} €</span>
       `;
     }
+
+    // MODALES: CAMBIOS DE PRECIOS Y AJUSTES (TRIPLE SEGURIDAD)
+    function abrirModalCambios() {
+      const cont = document.getElementById("lista-cambios-modal");
+      const pie = document.getElementById("pie-limpiar-cambios");
+
+      if (historialModificaciones.length === 0) {
+        cont.innerHTML = "<p style='color:#8B949E; font-size:14px; text-align:center; padding:16px 0;'>Aún no se han registrado subidas ni bajadas de precio.</p>";
+        pie.innerHTML = "";
+      } else {
+        cont.innerHTML = historialModificaciones.map(c => {
+          const esBajada = c.diferencia < 0;
+          const signo = c.diferencia > 0 ? "+" : "";
+          return `
+            <div class="item-cambio">
+              <div>
+                <strong style="color:#F3F4F6; font-size:14px;">${c.producto}</strong>
+                <div style="font-size:12px; color:#8B949E; margin-top:2px;">
+                  ${c.supermercado} · ${c.fecha}<br>
+                  <span style="text-decoration:line-through; opacity:0.7;">${c.precioAnterior.toFixed(2)} €</span> → <strong style="color:#F3F4F6;">${c.precioNuevo.toFixed(2)} €</strong>
+                </div>
+              </div>
+              <span class="pill-delta ${esBajada ? 'pill-bajada' : 'pill-subida'}">
+                ${signo}${c.diferencia.toFixed(2)} € (${signo}${Math.round(c.porcentaje)}%)
+              </span>
+            </div>
+          `;
+        }).join("");
+
+        pie.innerHTML = `<a href="#" onclick="limpiarRegistroCambios(); return false;" style="color:#8B949E; font-size:12px; text-decoration:underline;">Limpiar registro de variaciones</a>`;
+      }
+
+      document.getElementById("modal-cambios").classList.add("abierto");
+    }
+
+    function limpiarRegistroCambios() {
+      historialModificaciones = [];
+      guardarEnMemoria();
+      abrirModalCambios();
+    }
+
+    function abrirModalAjustes() {
+      document.getElementById("caja-confirmar-borrado").style.display = "none";
+      document.getElementById("input-palabra-borrar").value = "";
+      document.getElementById("btn-ejecutar-borrado").disabled = true;
+      document.getElementById("modal-ajustes").classList.add("abierto");
+    }
+
+    function cerrarModales() {
+      document.querySelectorAll(".modal-overlay").forEach(m => m.classList.remove("abierto"));
+    }
+
+    function exportarCopiaJSON() {
+      const datos = {
+        version: 2,
+        exportadoEn: new Date().toISOString(),
+        mis_compras: historialCompras,
+        mi_lista_compra: listaCompra,
+        historial_modificaciones: historialModificaciones
+      };
+      const blob = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `copia-comparador-super-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      mostrarAviso("aviso-ajustes", "Copia de seguridad descargada correctamente", "ok");
+    }
+
+    function importarCopiaJSON(evento) {
+      const archivo = evento.target.files[0];
+      if (!archivo) return;
+
+      const lector = new FileReader();
+      lector.onload = (e) => {
+        try {
+          const datos = JSON.parse(e.target.result);
+          if (!Array.isArray(datos.mis_compras)) {
+            mostrarAviso("aviso-ajustes", "El archivo no es una copia válida.", "error");
+            return;
+          }
+          if (!confirm(`Se van a restaurar ${datos.mis_compras.length} registros y reemplazar los datos actuales. ¿Continuar?`)) {
+            return;
+          }
+          historialCompras = datos.mis_compras || [];
+          listaCompra = Array.isArray(datos.mi_lista_compra) ? datos.mi_lista_compra : [];
+          historialModificaciones = Array.isArray(datos.historial_modificaciones) ? datos.historial_modificaciones : [];
+          guardarEnMemoria();
+          renderizarComparador();
+          renderizarLista();
+          mostrarAviso("aviso-ajustes", `Restaurados ${historialCompras.length} registros correctamente`, "ok");
+        } catch (err) {
+          mostrarAviso("aviso-ajustes", "Error al leer el archivo JSON.", "error");
+        }
+      };
+      lector.readAsText(archivo);
+      evento.target.value = "";
+    }
+
+    // TRIPLE SEGURIDAD PARA VACIAR HISTORIAL
+    function mostrarConfirmacionBorrado() {
+      const caja = document.getElementById("caja-confirmar-borrado");
+      const aviso = document.getElementById("texto-aviso-borrado");
+      aviso.textContent = `Vas a eliminar ${historialCompras.length} precios guardados y ${historialModificaciones.length} variaciones. Escribe BORRAR para confirmar:`;
+      caja.style.display = "block";
+      document.getElementById("input-palabra-borrar").value = "";
+      document.getElementById("btn-ejecutar-borrado").disabled = true;
+    }
+
+    function validarPalabraBorrar() {
+      const val = document.getElementById("input-palabra-borrar").value.trim();
+      document.getElementById("btn-ejecutar-borrado").disabled = (val !== "BORRAR");
+    }
+
+    function ejecutarBorradoTotal() {
+      if (document.getElementById("input-palabra-borrar").value.trim() !== "BORRAR") return;
+      historialCompras = [];
+      historialModificaciones = [];
+      guardarEnMemoria();
+      renderizarComparador();
+      renderizarLista();
+      cerrarModales();
+    }
+
+    // INICIALIZACIÓN
+    actualizarDatalists();
+    actualizarBadgeCambios();
   </script>
 
 </body>
